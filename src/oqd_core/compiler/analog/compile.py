@@ -80,8 +80,9 @@ def compile_analog_circuit(
 
 def analog(func=None, *, return_analysis=False):
     def _decorator(_func):
-        source = inspect.getsource(func)
+        source = inspect.getsource(_func)
         pyast = ast.parse(source)
+        pyast.body[0].decorator_list = []
 
         circuit = Post(PyASTtoAnalog())(pyast)
 
