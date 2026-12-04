@@ -18,12 +18,7 @@ from typing import List
 
 from oqd_compiler_infrastructure import TypeReflectBaseModel
 
-from oqd_core.interface.atomic.expr import Beam, Pulse
-from oqd_core.interface.atomic.statement import (
-    ParallelProtocol,
-    SerialProtocol,
-    StatementSubtypes,
-)
+from oqd_core.interface.atomic.statement import StatementSubtypes
 
 ########################################################################################
 
@@ -42,24 +37,3 @@ class AtomicCircuit(TypeReflectBaseModel):
 
     statements: List[StatementSubtypes] = []
 
-    def beam(self, frequency, rabi, phase, polarization, wavevector):
-        self.statements.append(
-            Beam(
-                frequency=frequency,
-                rabi=rabi,
-                phase=phase,
-                polarization=polarization,
-                wavevector=wavevector,
-            )
-        )
-
-    def pulse(self, beam, duration, target, measured):
-        self.statements.append(
-            Pulse(beam=beam, duration=duration, target=target, measured=measured)
-        )
-
-    def parallel(self, pulses):
-        self.statements.append(ParallelProtocol(pulses=pulses))
-
-    def series(self, pulses):
-        self.statements.append(SerialProtocol(pulses=pulses))

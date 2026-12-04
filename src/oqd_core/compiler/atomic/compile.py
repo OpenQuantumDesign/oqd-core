@@ -77,8 +77,9 @@ def compile_atomic_circuit(
 
 def atomic(func=None, *, return_analysis=False):
     def _decorator(_func):
-        source = inspect.getsource(func)
+        source = inspect.getsource(_func)
         pyast = ast.parse(source)
+        pyast.body[0].decorator_list = []
 
         circuit = Post(PyASTtoAtomic())(pyast)
 

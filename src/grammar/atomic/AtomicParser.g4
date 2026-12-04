@@ -58,7 +58,7 @@ bool_literal: TRUE | FALSE;
 // Function
 
 arith_func: POSF | NEGF | ADDF | SUBF | MULF | DIVF | POWF | EQF | NEQF
-    | LTF | LEQF | GTF | LEQF | ANDF | ORF | XORF | NOTF;
+    | LTF | LEQF | GTF | GEQF | ANDF | ORF | XORF | NOTF;
 
 math_func: ABS | SIN | COS | TAN | EXP | LOG | SINH | COSH | TANH
     | ATAN | ACOS | ASIN | ATANH | ASINH | ACOSH | ATAN2 | CONJ

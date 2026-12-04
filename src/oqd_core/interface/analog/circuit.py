@@ -18,8 +18,7 @@ from typing import List
 
 from oqd_compiler_infrastructure import TypeReflectBaseModel
 
-from oqd_core.interface.analog.expr import Evolve, Initialize, Measure
-from oqd_core.interface.analog.statement import Declaration, StatementSubtypes
+from oqd_core.interface.analog.statement import StatementSubtypes
 
 ########################################################################################
 
@@ -39,18 +38,3 @@ class AnalogCircuit(TypeReflectBaseModel):
 
     statements: List[StatementSubtypes] = []
 
-    def evolve(self, hamiltonian, duration, targets):
-        self.statements.append(
-            Evolve(hamiltonian=hamiltonian, duration=duration, targets=targets)
-        )
-
-    def initialize(self, targets):
-        self.statements.append(Initialize(targets=targets))
-
-    def measure(self, targets, name=None):
-        if name:
-            self.statements.append(
-                Declaration(name=name, value=Measure(targets=targets))
-            )
-        else:
-            self.statements.append(Measure(targets=targets))
