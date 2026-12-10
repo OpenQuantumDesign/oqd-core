@@ -316,6 +316,8 @@ class AtomicCFGtoAST(RewriteRule):
 
 class PyASTtoAtomic(ConversionRule):
     def generic_map(self, model, operands):
+        if isinstance(model, ast.stmt):
+            raise ValueError(f"unsupported statement: {type(model).__name__}")
         return tuple()
 
     def map_Module(self, model, operands):
@@ -480,6 +482,12 @@ class PyASTtoAtomic(ConversionRule):
                 if model.id.startswith("__")
                 else Access(name=model.id)
             )
+
+    def map_Break(self, model, operands):
+        return Break()
+
+    def map_Continue(self, model, operands):
+        return Continue()
 
     def map_If(self, model, operands):
         if model.orelse:

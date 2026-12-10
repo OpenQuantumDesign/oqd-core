@@ -324,6 +324,8 @@ class AnalogCFGtoAST(RewriteRule):
 
 class PyASTtoAnalog(ConversionRule):
     def generic_map(self, model, operands):
+        if isinstance(model, ast.stmt):
+            raise ValueError(f"unsupported statement: {type(model).__name__}")
         return tuple()
 
     def map_Module(self, model, operands):
@@ -507,6 +509,12 @@ class PyASTtoAnalog(ConversionRule):
         return While(
             condition=operands["test"], body=self._filter_block(operands["body"])
         )
+
+    def map_Break(self, model, operands):
+        return Break()
+
+    def map_Continue(self, model, operands):
+        return Continue()
 
     def map_Name(self, model, operands):
         if isinstance(model.ctx, ast.Load):
