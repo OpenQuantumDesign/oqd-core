@@ -258,7 +258,7 @@ class AtomicTypeChecker(ForwardDataflowAnalysis[int, CFGBlock, TypeEnv]):
                     else env.get(expr.name, self.lattice.element_lattice.top())
                 )
             case RuntimeVar():
-                return getattr(self.runtime_var_types, expr.name, TFloat)
+                return self.runtime_var_types.get(expr.name, TFloat)
             case Constant() if type(expr.value) is bool:
                 return TBool
             case Constant() if type(expr.value) is int:
