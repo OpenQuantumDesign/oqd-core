@@ -389,6 +389,8 @@ class AtomicTypeChecker(ForwardDataflowAnalysis[int, CFGBlock, TypeEnv]):
                     stmt.value, env=self.lattice.meet(state_in, block_types), loc=(node_id, n)
                 )
 
+                previous_type = self.lattice.meet(state_in, block_types).get(stmt.name)
+
                 block_types[stmt.name] = self.lattice.element_lattice.meet(
                     declare_type,
                     block_types.get(
@@ -402,7 +404,7 @@ class AtomicTypeChecker(ForwardDataflowAnalysis[int, CFGBlock, TypeEnv]):
                     is self.lattice.element_lattice.bottom()
                 ):
                     raise AtomicTypeError(
-                        f"attempted to redeclare `{stmt.name}` from {get_type_name(state_in.get(stmt.name))}"
+                        f"attempted to redeclare `{stmt.name}` from {get_type_name(previous_type)}"
                         f" to a different type {get_type_name(declare_type)}",
                         loc=(node_id, n),
                     )
