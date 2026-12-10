@@ -67,7 +67,7 @@ class UnaryCombination(RewriteRule):
     def map_Not(self, model):
         match model.expr:
             case Not():
-                return model.expr
+                return model.expr.expr
 
 
 class CollectAssociativeOperands(RewriteRule):
