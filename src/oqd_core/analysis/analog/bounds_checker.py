@@ -37,6 +37,7 @@ from oqd_core.interface.analog import (
     Constant,
     Declaration,
     Extract,
+    Measure,
     ModeRegister,
     QuantumRegister,
 )
@@ -163,6 +164,14 @@ class AnalogBoundsChecker(ForwardDataflowAnalysis[int, CFGBlock, BoundsEnv]):
                     OutOfBoundsWarning,
                 )
                 return self.lattice.element_lattice.top()
+
+            case Measure():
+                targets = operands["targets"]
+                return (
+                    self.lattice.element_lattice.top()
+                    if targets is self.lattice.element_lattice.top()
+                    else [[] for _ in targets] or [[]]
+                )
 
             case Extract() if self._is_integer(expr.index):
                 lval = self._infer_bounds(expr.value, env=env, loc=loc)
