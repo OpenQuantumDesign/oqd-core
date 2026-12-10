@@ -169,7 +169,8 @@ class AtomicBoundsChecker(ForwardDataflowAnalysis[int, CFGBlock, BoundsEnv]):
 
                 if expr.index.value + 1 > len(lval):
                     raise OutOfBoundsError(
-                        f"Index {expr.index.value} out of bounds for {serialize_atomic(expr)} for some path"
+                        f"Index {expr.index.value} out of bounds for {serialize_atomic(expr)} for some path",
+                        loc=loc,
                     )
 
                 return lval[expr.index.value]

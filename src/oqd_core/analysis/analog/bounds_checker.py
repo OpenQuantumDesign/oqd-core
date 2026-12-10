@@ -159,7 +159,7 @@ class AnalogBoundsChecker(ForwardDataflowAnalysis[int, CFGBlock, BoundsEnv]):
 
             case QuantumRegister() | ModeRegister():
                 warn(
-                    f"(block={loc[0]}, stmt={loc[1]}) AnalogBoundschecker only checks bounds for list and registers of constant size,"
+                    f"(block={loc[0]}, stmt={loc[1]}) AnalogBoundsChecker only checks bounds for list and registers of constant size,"
                     f" got `{serialize_analog(expr)}`",
                     OutOfBoundsWarning,
                 )
@@ -189,7 +189,7 @@ class AnalogBoundsChecker(ForwardDataflowAnalysis[int, CFGBlock, BoundsEnv]):
 
             case Extract():
                 warn(
-                    f"(block={loc[0]}, stmt={loc[1]}) AnalogBoundschecker only checks bounds for an index of a constant value,"
+                    f"(block={loc[0]}, stmt={loc[1]}) AnalogBoundsChecker only checks bounds for an index of a constant value,"
                     f" got `{serialize_analog(expr)}`",
                     OutOfBoundsWarning,
                 )
