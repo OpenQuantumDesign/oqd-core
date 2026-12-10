@@ -87,6 +87,9 @@ class AnalogTypeChecker(ForwardDataflowAnalysis[int, CFGBlock, TypeEnv]):
         try:
             for n, _ in enumerate(subsignature):
                 if getattr(subsignature[n], "__origin__", None) is TList:
+                    if getattr(subargs[n], "__origin__", None) is not TList:
+                        return False, variable_type_mapping
+
                     self._compare_variable_type(
                         signature,
                         args,
