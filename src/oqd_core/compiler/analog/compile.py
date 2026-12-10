@@ -29,6 +29,7 @@ from oqd_core.analysis.analog import (
     AvailableVariableAnalysis,
     DimensionChecker,
 )
+from oqd_core.analysis.dominator import PostDominatorAnalysis
 from oqd_core.compiler.analog.conversion import (
     AnalogCFGBuilder,
     AnalogCFGtoAST,
@@ -58,7 +59,8 @@ def compile_analog_circuit(
             cfg = cfg_builder(circuit)
         case CFG():
             cfg = source
-            cfg_to_ast = AnalogCFGtoAST()
+            pdom_result = PostDominatorAnalysis().analyze(cfg)
+            cfg_to_ast = AnalogCFGtoAST(pdom_result=pdom_result)
             circuit = cfg_to_ast(cfg)
 
     avail_checker = AvailableVariableAnalysis()

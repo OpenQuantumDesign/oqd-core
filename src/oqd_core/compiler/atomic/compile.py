@@ -29,6 +29,7 @@ from oqd_core.analysis.atomic import (
     AtomicTypeChecker,
     AvailableVariableAnalysis,
 )
+from oqd_core.analysis.dominator import PostDominatorAnalysis
 from oqd_core.compiler.atomic.conversion import (
     AtomicCFGBuilder,
     AtomicCFGtoAST,
@@ -58,7 +59,8 @@ def compile_atomic_circuit(
             cfg = cfg_builder(circuit)
         case CFG():
             cfg = source
-            cfg_to_ast = AtomicCFGtoAST()
+            pdom_result = PostDominatorAnalysis().analyze(cfg)
+            cfg_to_ast = AtomicCFGtoAST(pdom_result=pdom_result)
             circuit = cfg_to_ast(cfg)
 
     avail_checker = AvailableVariableAnalysis()
