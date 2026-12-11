@@ -124,11 +124,8 @@ class ResolveNestedProtocol(RewriteRule):
     """
     Unfolds nested protocols into a standard form with only 2 hierarchy levels, a sequential protocol of parallel protocols.
 
-    Args:
-        model: A protocol node (`Pulse`, `ParallelProtocol`, or `SerialProtocol`).
-
-    Returns:
-        model: The canonicalized protocol node.
+    Applied to a protocol node (`Pulse`, `ParallelProtocol`, or `SerialProtocol`),
+    it returns the canonicalized protocol node.
 
     Assumptions:
         Pulse durations are constant, and have been propagated through the program.
