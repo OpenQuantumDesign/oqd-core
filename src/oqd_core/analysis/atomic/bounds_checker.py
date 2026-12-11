@@ -151,7 +151,15 @@ class AtomicBoundsChecker(ForwardDataflowAnalysis[int, CFGBlock, BoundsEnv]):
                 return operands["values"]
 
             case IonRegister() if self._is_integer(expr.size):
-                return [[]] * expr.size.value
+                size = expr.size.value
+
+                if size < 0:
+                    raise OutOfBoundsError(
+                        f"Size {size} of {serialize_atomic(expr)} is negative",
+                        loc=loc,
+                    )
+
+                return [[]] * size
 
             case IonRegister():
                 warn(
@@ -167,12 +175,15 @@ class AtomicBoundsChecker(ForwardDataflowAnalysis[int, CFGBlock, BoundsEnv]):
                 if lval is self.lattice.element_lattice.top():
                     return self.lattice.element_lattice.top()
 
-                if expr.index.value + 1 > len(lval):
+                index = expr.index.value
+
+                if index < 0 or index + 1 > len(lval):
                     raise OutOfBoundsError(
-                        f"Index {expr.index.value} out of bounds for {serialize_atomic(expr)} for some path"
+                        f"Index {index} out of bounds for {serialize_atomic(expr)} for some path",
+                        loc=loc,
                     )
 
-                return lval[expr.index.value]
+                return lval[index]
 
             case Extract():
                 warn(

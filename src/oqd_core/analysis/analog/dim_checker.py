@@ -218,6 +218,9 @@ class DimensionChecker(ForwardDataflowAnalysis[int, CFGBlock, DimEnv]):
                 if value is self.lattice.element_lattice.bottom():
                     return value
 
+                if not -len(value) <= expr.index.value < len(value):
+                    return self.lattice.element_lattice.top()
+
                 return value[expr.index.value]
 
             case Extract():

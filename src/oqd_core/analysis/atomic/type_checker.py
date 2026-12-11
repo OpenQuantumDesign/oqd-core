@@ -81,6 +81,9 @@ class AtomicTypeChecker(ForwardDataflowAnalysis[int, CFGBlock, TypeEnv]):
         try:
             for n, _ in enumerate(subsignature):
                 if getattr(subsignature[n], "__origin__", None) is TList:
+                    if getattr(subargs[n], "__origin__", None) is not TList:
+                        return False, variable_type_mapping
+
                     self._compare_variable_type(
                         signature,
                         args,
@@ -100,13 +103,14 @@ class AtomicTypeChecker(ForwardDataflowAnalysis[int, CFGBlock, TypeEnv]):
 
                 if variable_type_mapping[subsignature[n]] != subargs[n]:
                     raise AtomicTypeError(
-                        f"Got signature {self._print_function_signature(args)} inconsistent with {signature}",
+                        f"Got signature {self._print_function_signature((args, None))}"
+                        f" inconsistent with {self._print_function_signature(signature)}",
                         loc=loc,
                     )
 
             return True, variable_type_mapping
-        except Exception:
-            return False, _
+        except AtomicTypeError:
+            return False, variable_type_mapping
     
     def _check_protocol(self, protocol, env: TypeEnv, loc: Tuple[int, int]) -> TypeEnv:
         if isinstance(protocol, SerialProtocol):
@@ -147,8 +151,6 @@ class AtomicTypeChecker(ForwardDataflowAnalysis[int, CFGBlock, TypeEnv]):
         success, variable_type_mapping = self._compare_variable_type(
             signature, args, sig_args_types, args, {}, loc=loc
         )
-        # print("SUCCESS: ", success)
-        # print("SIG: ", signature)
 
         if success and all(
             [
@@ -260,7 +262,7 @@ class AtomicTypeChecker(ForwardDataflowAnalysis[int, CFGBlock, TypeEnv]):
                     else env.get(expr.name, self.lattice.element_lattice.top())
                 )
             case RuntimeVar():
-                return getattr(self.runtime_var_types, expr.name, TFloat)
+                return self.runtime_var_types.get(expr.name, TFloat)
             case Constant() if type(expr.value) is bool:
                 return TBool
             case Constant() if type(expr.value) is int:
@@ -391,6 +393,8 @@ class AtomicTypeChecker(ForwardDataflowAnalysis[int, CFGBlock, TypeEnv]):
                     stmt.value, env=self.lattice.meet(state_in, block_types), loc=(node_id, n)
                 )
 
+                previous_type = self.lattice.meet(state_in, block_types).get(stmt.name)
+
                 block_types[stmt.name] = self.lattice.element_lattice.meet(
                     declare_type,
                     block_types.get(
@@ -404,7 +408,7 @@ class AtomicTypeChecker(ForwardDataflowAnalysis[int, CFGBlock, TypeEnv]):
                     is self.lattice.element_lattice.bottom()
                 ):
                     raise AtomicTypeError(
-                        f"attempted to redeclare `{stmt.name}` from {get_type_name(state_in.get(stmt.name))}"
+                        f"attempted to redeclare `{stmt.name}` from {get_type_name(previous_type)}"
                         f" to a different type {get_type_name(declare_type)}",
                         loc=(node_id, n),
                     )

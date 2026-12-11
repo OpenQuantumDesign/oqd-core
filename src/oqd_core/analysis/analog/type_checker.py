@@ -87,6 +87,9 @@ class AnalogTypeChecker(ForwardDataflowAnalysis[int, CFGBlock, TypeEnv]):
         try:
             for n, _ in enumerate(subsignature):
                 if getattr(subsignature[n], "__origin__", None) is TList:
+                    if getattr(subargs[n], "__origin__", None) is not TList:
+                        return False, variable_type_mapping
+
                     self._compare_variable_type(
                         signature,
                         args,
@@ -252,7 +255,7 @@ class AnalogTypeChecker(ForwardDataflowAnalysis[int, CFGBlock, TypeEnv]):
                     else env.get(expr.name, self.lattice.element_lattice.top())
                 )
             case RuntimeVar():
-                return getattr(self.runtime_var_types, expr.name, TFloat)
+                return self.runtime_var_types.get(expr.name, TFloat)
             case Constant() if type(expr.value) is bool:
                 return TBool
             case Constant() if type(expr.value) is int:
@@ -352,6 +355,8 @@ class AnalogTypeChecker(ForwardDataflowAnalysis[int, CFGBlock, TypeEnv]):
                     loc=(node_id, n),
                 )
 
+                previous_type = self.lattice.meet(state_in, block_types).get(stmt.name)
+
                 block_types[stmt.name] = self.lattice.element_lattice.meet(
                     declare_type,
                     block_types.get(
@@ -365,7 +370,7 @@ class AnalogTypeChecker(ForwardDataflowAnalysis[int, CFGBlock, TypeEnv]):
                     is self.lattice.element_lattice.bottom()
                 ):
                     raise AnalogTypeError(
-                        f"attempted to redeclare `{stmt.name}` from {get_type_name(state_in.get(stmt.name))}"
+                        f"attempted to redeclare `{stmt.name}` from {get_type_name(previous_type)}"
                         f" to a different type {get_type_name(declare_type)}",
                         loc=(node_id, n),
                     )
