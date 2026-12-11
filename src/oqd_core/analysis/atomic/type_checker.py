@@ -81,6 +81,9 @@ class AtomicTypeChecker(ForwardDataflowAnalysis[int, CFGBlock, TypeEnv]):
         try:
             for n, _ in enumerate(subsignature):
                 if getattr(subsignature[n], "__origin__", None) is TList:
+                    if getattr(subargs[n], "__origin__", None) is not TList:
+                        return False, variable_type_mapping
+
                     self._compare_variable_type(
                         signature,
                         args,
@@ -100,13 +103,14 @@ class AtomicTypeChecker(ForwardDataflowAnalysis[int, CFGBlock, TypeEnv]):
 
                 if variable_type_mapping[subsignature[n]] != subargs[n]:
                     raise AtomicTypeError(
-                        f"Got signature {self._print_function_signature(args)} inconsistent with {signature}",
+                        f"Got signature {self._print_function_signature((args, None))}"
+                        f" inconsistent with {self._print_function_signature(signature)}",
                         loc=loc,
                     )
 
             return True, variable_type_mapping
-        except Exception:
-            return False, _
+        except AtomicTypeError:
+            return False, variable_type_mapping
     
     def _check_protocol(self, protocol, env: TypeEnv, loc: Tuple[int, int]) -> TypeEnv:
         if isinstance(protocol, SerialProtocol):

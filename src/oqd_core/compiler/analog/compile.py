@@ -19,6 +19,8 @@ from oqd_compiler_infrastructure import (
     CFG,
     CFGBlockAccumulator,
     Chain,
+    FixedPoint,
+    InplacePre,
     Post,
     RelabelCFGBlocks,
 )
@@ -27,6 +29,8 @@ from oqd_core.analysis.analog import (
     AnalogBoundsChecker,
     AnalogTypeChecker,
     AvailableVariableAnalysis,
+    ConstantFolding,
+    ConstantFoldingRule,
     DimensionChecker,
 )
 from oqd_core.analysis.dominator import PostDominatorAnalysis
@@ -41,6 +45,18 @@ from oqd_core.interface.analog import AnalogCircuit
 ########################################################################################
 
 __all__ = ["compile_analog_circuit"]
+
+########################################################################################
+
+
+def _fold_constants(circuit: AnalogCircuit) -> CFG:
+    cfg = AnalogCFGBuilder()(circuit.model_copy(deep=True))
+    fold_res = ConstantFolding().analyze(cfg)
+    cfg = FixedPoint(InplacePre(ConstantFoldingRule(fold_res=fold_res)))(cfg)
+    cfg = Chain(CFGBlockAccumulator(), RelabelCFGBlocks())(cfg)
+
+    return cfg
+
 
 ########################################################################################
 
@@ -72,7 +88,8 @@ def compile_analog_circuit(
     avail_res = avail_checker.analyze(cfg)
     type_res = type_checker.analyze(cfg)
     dim_res = dim_checker.analyze(cfg)
-    bounds_res = bounds_checker.analyze(cfg)
+    folded_cfg = _fold_constants(circuit)
+    bounds_res = bounds_checker.analyze(folded_cfg)
 
     if return_analysis:
         return circuit, cfg, (avail_res, type_res, dim_res, bounds_res)
@@ -102,7 +119,8 @@ def analog(func=None, *, return_analysis=False):
         avail_res = avail_checker.analyze(cfg)
         type_res = type_checker.analyze(cfg)
         dim_res = dim_checker.analyze(cfg)
-        bounds_res = bounds_checker.analyze(cfg)
+        folded_cfg = _fold_constants(circuit)
+        bounds_res = bounds_checker.analyze(folded_cfg)
 
         if return_analysis:
             return circuit, cfg, (avail_res, type_res, dim_res, bounds_res)

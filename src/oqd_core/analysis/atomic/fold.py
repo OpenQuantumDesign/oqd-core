@@ -132,10 +132,10 @@ class ConstantFolding(ForwardDataflowAnalysis[int, CFGBlock, FoldEnv]):
                 expr != self.lattice.element_lattice.bottom()
                 for expr in operands["exprs"]
             ):
-                return EvaluateConstant()(model)
+                return EvaluateConstant()(model.__class__(exprs=operands["exprs"]))
 
             case UnaryOp() if operands["expr"] != self.lattice.element_lattice.bottom():
-                return EvaluateConstant()(model)
+                return EvaluateConstant()(model.__class__(expr=operands["expr"]))
 
             case Access():
                 return env.get(model.name, self.lattice.element_lattice.bottom())
@@ -159,6 +159,12 @@ class ConstantFolding(ForwardDataflowAnalysis[int, CFGBlock, FoldEnv]):
 
 
 class EvaluateConstant(RewriteRule):
+    def map(self, model):
+        try:
+            return super().map(model)
+        except ArithmeticError:
+            return None
+
     def map_Add(self, model):
         exprs = []
 
