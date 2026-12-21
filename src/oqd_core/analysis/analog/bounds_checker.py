@@ -37,6 +37,7 @@ from oqd_core.interface.analog import (
     Constant,
     Declaration,
     Extract,
+    Measure,
     ModeRegister,
     QuantumRegister,
 )
@@ -154,15 +155,31 @@ class AnalogBoundsChecker(ForwardDataflowAnalysis[int, CFGBlock, BoundsEnv]):
                 return operands["values"]
 
             case QuantumRegister() | ModeRegister() if self._is_integer(expr.size):
-                return [[]] * expr.size.value
+                size = expr.size.value
+
+                if size < 0:
+                    raise OutOfBoundsError(
+                        f"Size {size} of {serialize_analog(expr)} is negative",
+                        loc=loc,
+                    )
+
+                return [[]] * size
 
             case QuantumRegister() | ModeRegister():
                 warn(
-                    f"(block={loc[0]}, stmt={loc[1]}) AnalogBoundschecker only checks bounds for list and registers of constant size,"
+                    f"(block={loc[0]}, stmt={loc[1]}) AnalogBoundsChecker only checks bounds for list and registers of constant size,"
                     f" got `{serialize_analog(expr)}`",
                     OutOfBoundsWarning,
                 )
                 return self.lattice.element_lattice.top()
+
+            case Measure():
+                targets = operands["targets"]
+                return (
+                    self.lattice.element_lattice.top()
+                    if targets is self.lattice.element_lattice.top()
+                    else [[] for _ in targets] or [[]]
+                )
 
             case Extract() if self._is_integer(expr.index):
                 lval = self._infer_bounds(expr.value, env=env, loc=loc)
@@ -170,17 +187,19 @@ class AnalogBoundsChecker(ForwardDataflowAnalysis[int, CFGBlock, BoundsEnv]):
                 if lval is self.lattice.element_lattice.top():
                     return self.lattice.element_lattice.top()
 
-                if expr.index.value + 1 > len(lval):
+                index = expr.index.value
+
+                if index < 0 or index + 1 > len(lval):
                     raise OutOfBoundsError(
-                        f"Index {expr.index.value} out of bounds for {serialize_analog(expr)} for some path",
+                        f"Index {index} out of bounds for {serialize_analog(expr)} for some path",
                         loc=loc,
                     )
 
-                return lval[expr.index.value]
+                return lval[index]
 
             case Extract():
                 warn(
-                    f"(block={loc[0]}, stmt={loc[1]}) AnalogBoundschecker only checks bounds for an index of a constant value,"
+                    f"(block={loc[0]}, stmt={loc[1]}) AnalogBoundsChecker only checks bounds for an index of a constant value,"
                     f" got `{serialize_analog(expr)}`",
                     OutOfBoundsWarning,
                 )

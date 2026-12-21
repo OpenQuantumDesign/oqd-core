@@ -151,10 +151,10 @@ class SerializeAnalog(ConversionRule):
         return "continue"
 
     def map_Evolve(self, model: Evolve, operands):
-        if model.jumps.values:
-            return f"evolve({operands['hamiltonian']}, {operands['jumps']}, {operands['duration']}, {operands['targets']})"
+        if isinstance(model.jumps, AnalogList) and not model.jumps.values:
+            return f"evolve({operands['hamiltonian']}, {operands['duration']}, {operands['targets']})"
 
-        return f"evolve({operands['hamiltonian']}, {operands['duration']}, {operands['targets']})"
+        return f"evolve({operands['hamiltonian']}, {operands['jumps']}, {operands['duration']}, {operands['targets']})"
 
     def map_Measure(self, model: Measure, operands):
         return f"measure({operands['targets']})"

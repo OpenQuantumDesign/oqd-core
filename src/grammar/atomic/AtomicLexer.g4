@@ -15,8 +15,6 @@ SERIAL: 'serial';
 IF: 'if';
 ELSE: 'else';
 WHILE: 'while';
-WITH: 'with';
-FOR: 'for';
 BREAK: 'break';
 CONTINUE: 'continue';
 IONREGISTER: 'ionreg';
@@ -52,7 +50,7 @@ MULT: '*';
 DIV: '/';
 PLUS: '+';
 MINUS: '-';
-POWER: '^';
+POWER: '^' | '**';
 ASSIGN: '=';
 EQ: '==';
 NEQ: '!=';
@@ -72,9 +70,9 @@ fragment DIGITSEQ: DIGIT+;
 
 INT: ZERO | NONZERODIGIT DIGITSEQ?;
 
-FLOAT: INT? '.' DIGITSEQ (('e' | 'E') (PLUS | MINUS)? INT)?
-     | INT '.' (DIGITSEQ)? (('e' | 'E') (PLUS | MINUS)? INT)?
-     | INT (('e' | 'E') (PLUS | MINUS)? INT);
+FLOAT: INT? '.' DIGITSEQ (('e' | 'E') (PLUS | MINUS)? DIGITSEQ)?
+     | INT '.' (DIGITSEQ)? (('e' | 'E') (PLUS | MINUS)? DIGITSEQ)?
+     | INT (('e' | 'E') (PLUS | MINUS)? DIGITSEQ);
 
 MATH_VAR: '#' ID;
 REAL_PART:  (INT | FLOAT) 'r';

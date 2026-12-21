@@ -20,6 +20,8 @@ from oqd_compiler_infrastructure import (
     CFG,
     CFGBlockAccumulator,
     Chain,
+    FixedPoint,
+    InplacePre,
     Post,
     RelabelCFGBlocks,
 )
@@ -28,7 +30,10 @@ from oqd_core.analysis.atomic import (
     AtomicBoundsChecker,
     AtomicTypeChecker,
     AvailableVariableAnalysis,
+    ConstantFolding,
+    ConstantFoldingRule,
 )
+from oqd_core.analysis.dominator import PostDominatorAnalysis
 from oqd_core.compiler.atomic.conversion import (
     AtomicCFGBuilder,
     AtomicCFGtoAST,
@@ -40,6 +45,18 @@ from oqd_core.interface.atomic import AtomicCircuit
 ########################################################################################
 
 __all__ = ["compile_atomic_circuit"]
+
+########################################################################################
+
+
+def _fold_constants(circuit: AtomicCircuit) -> CFG:
+    cfg = AtomicCFGBuilder()(circuit.model_copy(deep=True))
+    fold_res = ConstantFolding().analyze(cfg)
+    cfg = FixedPoint(InplacePre(ConstantFoldingRule(fold_res=fold_res)))(cfg)
+    cfg = Chain(CFGBlockAccumulator(), RelabelCFGBlocks())(cfg)
+
+    return cfg
+
 
 ########################################################################################
 
@@ -58,7 +75,8 @@ def compile_atomic_circuit(
             cfg = cfg_builder(circuit)
         case CFG():
             cfg = source
-            cfg_to_ast = AtomicCFGtoAST()
+            pdom_result = PostDominatorAnalysis().analyze(cfg)
+            cfg_to_ast = AtomicCFGtoAST(pdom_result=pdom_result)
             circuit = cfg_to_ast(cfg)
 
     avail_checker = AvailableVariableAnalysis()
@@ -67,7 +85,8 @@ def compile_atomic_circuit(
 
     avail_res = avail_checker.analyze(cfg)
     type_res = type_checker.analyze(cfg)
-    bounds_res = bounds_checker.analyze(cfg)
+    folded_cfg = _fold_constants(circuit)
+    bounds_res = bounds_checker.analyze(folded_cfg)
 
     if return_analysis:
         return circuit, cfg, (avail_res, type_res, bounds_res)
@@ -77,8 +96,9 @@ def compile_atomic_circuit(
 
 def atomic(func=None, *, return_analysis=False):
     def _decorator(_func):
-        source = inspect.getsource(func)
+        source = inspect.getsource(_func)
         pyast = ast.parse(source)
+        pyast.body[0].decorator_list = []
 
         circuit = Post(PyASTtoAtomic())(pyast)
 
@@ -94,7 +114,8 @@ def atomic(func=None, *, return_analysis=False):
 
         avail_res = avail_checker.analyze(cfg)
         type_res = type_checker.analyze(cfg)
-        bounds_res = bounds_checker.analyze(cfg)
+        folded_cfg = _fold_constants(circuit)
+        bounds_res = bounds_checker.analyze(folded_cfg)
 
         if return_analysis:
             return circuit, cfg, (avail_res, type_res, bounds_res)

@@ -10,7 +10,7 @@ else:
 
 def serializedATN():
     return [
-        4,1,105,362,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,
+        4,1,103,362,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,
         7,6,2,7,7,7,2,8,7,8,2,9,7,9,2,10,7,10,2,11,7,11,2,12,7,12,2,13,7,
         13,2,14,7,14,2,15,7,15,2,16,7,16,2,17,7,17,2,18,7,18,2,19,7,19,2,
         20,7,20,2,21,7,21,2,22,7,22,2,23,7,23,2,24,7,24,2,25,7,25,2,26,7,
@@ -42,84 +42,84 @@ def serializedATN():
         12,34,345,3,34,348,8,34,1,35,1,35,1,35,1,35,4,35,354,8,35,11,35,
         12,35,355,3,35,358,8,35,1,36,1,36,1,36,0,5,46,58,60,62,64,37,0,2,
         4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,
-        50,52,54,56,58,60,62,64,66,68,70,72,0,10,1,0,98,101,1,0,102,104,
-        1,0,19,20,2,0,76,88,90,93,1,0,50,72,3,0,5,7,21,22,73,75,2,0,94,94,
-        96,97,2,0,18,18,34,35,1,0,40,43,1,0,38,39,381,0,74,1,0,0,0,2,83,
-        1,0,0,0,4,95,1,0,0,0,6,97,1,0,0,0,8,114,1,0,0,0,10,122,1,0,0,0,12,
-        124,1,0,0,0,14,131,1,0,0,0,16,133,1,0,0,0,18,137,1,0,0,0,20,139,
-        1,0,0,0,22,147,1,0,0,0,24,157,1,0,0,0,26,159,1,0,0,0,28,161,1,0,
-        0,0,30,163,1,0,0,0,32,165,1,0,0,0,34,167,1,0,0,0,36,169,1,0,0,0,
-        38,176,1,0,0,0,40,178,1,0,0,0,42,189,1,0,0,0,44,196,1,0,0,0,46,212,
-        1,0,0,0,48,230,1,0,0,0,50,238,1,0,0,0,52,240,1,0,0,0,54,249,1,0,
-        0,0,56,254,1,0,0,0,58,256,1,0,0,0,60,285,1,0,0,0,62,307,1,0,0,0,
-        64,318,1,0,0,0,66,337,1,0,0,0,68,347,1,0,0,0,70,357,1,0,0,0,72,359,
-        1,0,0,0,74,75,3,2,1,0,75,76,5,0,0,1,76,1,1,0,0,0,77,78,3,4,2,0,78,
-        79,5,2,0,0,79,82,1,0,0,0,80,82,5,2,0,0,81,77,1,0,0,0,81,80,1,0,0,
-        0,82,85,1,0,0,0,83,81,1,0,0,0,83,84,1,0,0,0,84,87,1,0,0,0,85,83,
-        1,0,0,0,86,88,3,4,2,0,87,86,1,0,0,0,87,88,1,0,0,0,88,3,1,0,0,0,89,
+        50,52,54,56,58,60,62,64,66,68,70,72,0,10,1,0,96,99,1,0,100,102,1,
+        0,17,18,1,0,74,91,1,0,48,70,3,0,5,7,19,20,71,73,2,0,92,92,94,95,
+        2,0,16,16,32,33,1,0,38,41,1,0,36,37,381,0,74,1,0,0,0,2,83,1,0,0,
+        0,4,95,1,0,0,0,6,97,1,0,0,0,8,114,1,0,0,0,10,122,1,0,0,0,12,124,
+        1,0,0,0,14,131,1,0,0,0,16,133,1,0,0,0,18,137,1,0,0,0,20,139,1,0,
+        0,0,22,147,1,0,0,0,24,157,1,0,0,0,26,159,1,0,0,0,28,161,1,0,0,0,
+        30,163,1,0,0,0,32,165,1,0,0,0,34,167,1,0,0,0,36,169,1,0,0,0,38,176,
+        1,0,0,0,40,178,1,0,0,0,42,189,1,0,0,0,44,196,1,0,0,0,46,212,1,0,
+        0,0,48,230,1,0,0,0,50,238,1,0,0,0,52,240,1,0,0,0,54,249,1,0,0,0,
+        56,254,1,0,0,0,58,256,1,0,0,0,60,285,1,0,0,0,62,307,1,0,0,0,64,318,
+        1,0,0,0,66,337,1,0,0,0,68,347,1,0,0,0,70,357,1,0,0,0,72,359,1,0,
+        0,0,74,75,3,2,1,0,75,76,5,0,0,1,76,1,1,0,0,0,77,78,3,4,2,0,78,79,
+        5,2,0,0,79,82,1,0,0,0,80,82,5,2,0,0,81,77,1,0,0,0,81,80,1,0,0,0,
+        82,85,1,0,0,0,83,81,1,0,0,0,83,84,1,0,0,0,84,87,1,0,0,0,85,83,1,
+        0,0,0,86,88,3,4,2,0,87,86,1,0,0,0,87,88,1,0,0,0,88,3,1,0,0,0,89,
         96,3,16,8,0,90,96,3,8,4,0,91,96,3,6,3,0,92,96,3,10,5,0,93,96,3,12,
         6,0,94,96,3,72,36,0,95,89,1,0,0,0,95,90,1,0,0,0,95,91,1,0,0,0,95,
         92,1,0,0,0,95,93,1,0,0,0,95,94,1,0,0,0,96,5,1,0,0,0,97,98,5,8,0,
-        0,98,99,5,26,0,0,99,100,3,72,36,0,100,101,5,27,0,0,101,102,5,30,
-        0,0,102,103,3,2,1,0,103,112,5,31,0,0,104,106,5,2,0,0,105,104,1,0,
-        0,0,105,106,1,0,0,0,106,107,1,0,0,0,107,108,5,9,0,0,108,109,5,30,
-        0,0,109,110,3,2,1,0,110,111,5,31,0,0,111,113,1,0,0,0,112,105,1,0,
-        0,0,112,113,1,0,0,0,113,7,1,0,0,0,114,115,5,10,0,0,115,116,5,26,
-        0,0,116,117,3,72,36,0,117,118,5,27,0,0,118,119,5,30,0,0,119,120,
-        3,2,1,0,120,121,5,31,0,0,121,9,1,0,0,0,122,123,5,13,0,0,123,11,1,
-        0,0,0,124,125,5,14,0,0,125,13,1,0,0,0,126,132,3,24,12,0,127,132,
+        0,98,99,5,24,0,0,99,100,3,72,36,0,100,101,5,25,0,0,101,102,5,28,
+        0,0,102,103,3,2,1,0,103,112,5,29,0,0,104,106,5,2,0,0,105,104,1,0,
+        0,0,105,106,1,0,0,0,106,107,1,0,0,0,107,108,5,9,0,0,108,109,5,28,
+        0,0,109,110,3,2,1,0,110,111,5,29,0,0,111,113,1,0,0,0,112,105,1,0,
+        0,0,112,113,1,0,0,0,113,7,1,0,0,0,114,115,5,10,0,0,115,116,5,24,
+        0,0,116,117,3,72,36,0,117,118,5,25,0,0,118,119,5,28,0,0,119,120,
+        3,2,1,0,120,121,5,29,0,0,121,9,1,0,0,0,122,123,5,11,0,0,123,11,1,
+        0,0,0,124,125,5,12,0,0,125,13,1,0,0,0,126,132,3,24,12,0,127,132,
         3,50,25,0,128,132,3,26,13,0,129,132,3,44,22,0,130,132,3,42,21,0,
         131,126,1,0,0,0,131,127,1,0,0,0,131,128,1,0,0,0,131,129,1,0,0,0,
-        131,130,1,0,0,0,132,15,1,0,0,0,133,134,5,105,0,0,134,135,5,37,0,
-        0,135,136,3,72,36,0,136,17,1,0,0,0,137,138,5,105,0,0,138,19,1,0,
-        0,0,139,145,7,0,0,0,140,142,5,26,0,0,141,143,3,40,20,0,142,141,1,
-        0,0,0,142,143,1,0,0,0,143,144,1,0,0,0,144,146,5,27,0,0,145,140,1,
-        0,0,0,145,146,1,0,0,0,146,21,1,0,0,0,147,153,7,1,0,0,148,150,5,26,
+        131,130,1,0,0,0,132,15,1,0,0,0,133,134,5,103,0,0,134,135,5,35,0,
+        0,135,136,3,72,36,0,136,17,1,0,0,0,137,138,5,103,0,0,138,19,1,0,
+        0,0,139,145,7,0,0,0,140,142,5,24,0,0,141,143,3,40,20,0,142,141,1,
+        0,0,0,142,143,1,0,0,0,143,144,1,0,0,0,144,146,5,25,0,0,145,140,1,
+        0,0,0,145,146,1,0,0,0,146,21,1,0,0,0,147,153,7,1,0,0,148,150,5,24,
         0,0,149,151,3,40,20,0,150,149,1,0,0,0,150,151,1,0,0,0,151,152,1,
-        0,0,0,152,154,5,27,0,0,153,148,1,0,0,0,153,154,1,0,0,0,154,23,1,
+        0,0,0,152,154,5,25,0,0,153,148,1,0,0,0,153,154,1,0,0,0,154,23,1,
         0,0,0,155,158,3,20,10,0,156,158,3,22,11,0,157,155,1,0,0,0,157,156,
         1,0,0,0,158,25,1,0,0,0,159,160,7,2,0,0,160,27,1,0,0,0,161,162,7,
         3,0,0,162,29,1,0,0,0,163,164,7,4,0,0,164,31,1,0,0,0,165,166,7,5,
-        0,0,166,33,1,0,0,0,167,168,7,6,0,0,168,35,1,0,0,0,169,170,5,95,0,
+        0,0,166,33,1,0,0,0,167,168,7,6,0,0,168,35,1,0,0,0,169,170,5,93,0,
         0,170,37,1,0,0,0,171,177,3,30,15,0,172,177,3,32,16,0,173,177,3,34,
         17,0,174,177,3,36,18,0,175,177,3,28,14,0,176,171,1,0,0,0,176,172,
         1,0,0,0,176,173,1,0,0,0,176,174,1,0,0,0,176,175,1,0,0,0,177,39,1,
-        0,0,0,178,183,3,72,36,0,179,180,5,25,0,0,180,182,3,72,36,0,181,179,
+        0,0,0,178,183,3,72,36,0,179,180,5,23,0,0,180,182,3,72,36,0,181,179,
         1,0,0,0,182,185,1,0,0,0,183,181,1,0,0,0,183,184,1,0,0,0,184,187,
-        1,0,0,0,185,183,1,0,0,0,186,188,5,25,0,0,187,186,1,0,0,0,187,188,
-        1,0,0,0,188,41,1,0,0,0,189,190,3,38,19,0,190,192,5,26,0,0,191,193,
+        1,0,0,0,185,183,1,0,0,0,186,188,5,23,0,0,187,186,1,0,0,0,187,188,
+        1,0,0,0,188,41,1,0,0,0,189,190,3,38,19,0,190,192,5,24,0,0,191,193,
         3,40,20,0,192,191,1,0,0,0,192,193,1,0,0,0,193,194,1,0,0,0,194,195,
-        5,27,0,0,195,43,1,0,0,0,196,198,5,28,0,0,197,199,3,72,36,0,198,197,
-        1,0,0,0,198,199,1,0,0,0,199,204,1,0,0,0,200,201,5,25,0,0,201,203,
+        5,25,0,0,195,43,1,0,0,0,196,198,5,26,0,0,197,199,3,72,36,0,198,197,
+        1,0,0,0,198,199,1,0,0,0,199,204,1,0,0,0,200,201,5,23,0,0,201,203,
         3,72,36,0,202,200,1,0,0,0,203,206,1,0,0,0,204,202,1,0,0,0,204,205,
-        1,0,0,0,205,208,1,0,0,0,206,204,1,0,0,0,207,209,5,25,0,0,208,207,
-        1,0,0,0,208,209,1,0,0,0,209,210,1,0,0,0,210,211,5,29,0,0,211,45,
+        1,0,0,0,205,208,1,0,0,0,206,204,1,0,0,0,207,209,5,23,0,0,208,207,
+        1,0,0,0,208,209,1,0,0,0,209,210,1,0,0,0,210,211,5,27,0,0,211,45,
         1,0,0,0,212,213,6,23,-1,0,213,214,3,14,7,0,214,222,1,0,0,0,215,216,
-        10,1,0,0,216,217,5,28,0,0,217,218,3,72,36,0,218,219,5,29,0,0,219,
+        10,1,0,0,216,217,5,26,0,0,217,218,3,72,36,0,218,219,5,27,0,0,219,
         221,1,0,0,0,220,215,1,0,0,0,221,224,1,0,0,0,222,220,1,0,0,0,222,
-        223,1,0,0,0,223,47,1,0,0,0,224,222,1,0,0,0,225,231,5,48,0,0,226,
-        228,5,48,0,0,227,226,1,0,0,0,227,228,1,0,0,0,228,229,1,0,0,0,229,
-        231,5,49,0,0,230,225,1,0,0,0,230,227,1,0,0,0,231,49,1,0,0,0,232,
-        239,5,45,0,0,233,239,5,46,0,0,234,239,5,47,0,0,235,239,3,48,24,0,
+        223,1,0,0,0,223,47,1,0,0,0,224,222,1,0,0,0,225,231,5,46,0,0,226,
+        228,5,46,0,0,227,226,1,0,0,0,227,228,1,0,0,0,228,229,1,0,0,0,229,
+        231,5,47,0,0,230,225,1,0,0,0,230,227,1,0,0,0,231,49,1,0,0,0,232,
+        239,5,43,0,0,233,239,5,44,0,0,234,239,5,45,0,0,235,239,3,48,24,0,
         236,239,3,18,9,0,237,239,3,52,26,0,238,232,1,0,0,0,238,233,1,0,0,
         0,238,234,1,0,0,0,238,235,1,0,0,0,238,236,1,0,0,0,238,237,1,0,0,
-        0,239,51,1,0,0,0,240,241,5,26,0,0,241,242,3,72,36,0,242,243,5,27,
+        0,239,51,1,0,0,0,240,241,5,24,0,0,241,242,3,72,36,0,242,243,5,25,
         0,0,243,53,1,0,0,0,244,250,3,46,23,0,245,246,3,46,23,0,246,247,5,
-        36,0,0,247,248,3,56,28,0,248,250,1,0,0,0,249,244,1,0,0,0,249,245,
+        34,0,0,247,248,3,56,28,0,248,250,1,0,0,0,249,244,1,0,0,0,249,245,
         1,0,0,0,250,55,1,0,0,0,251,255,3,54,27,0,252,253,7,7,0,0,253,255,
         3,56,28,0,254,251,1,0,0,0,254,252,1,0,0,0,255,57,1,0,0,0,256,257,
         6,29,-1,0,257,258,3,56,28,0,258,282,1,0,0,0,259,262,10,3,0,0,260,
-        261,5,32,0,0,261,263,3,56,28,0,262,260,1,0,0,0,263,264,1,0,0,0,264,
+        261,5,30,0,0,261,263,3,56,28,0,262,260,1,0,0,0,263,264,1,0,0,0,264,
         262,1,0,0,0,264,265,1,0,0,0,265,281,1,0,0,0,266,269,10,2,0,0,267,
-        268,5,33,0,0,268,270,3,56,28,0,269,267,1,0,0,0,270,271,1,0,0,0,271,
+        268,5,31,0,0,268,270,3,56,28,0,269,267,1,0,0,0,270,271,1,0,0,0,271,
         269,1,0,0,0,271,272,1,0,0,0,272,281,1,0,0,0,273,276,10,1,0,0,274,
-        275,5,44,0,0,275,277,3,56,28,0,276,274,1,0,0,0,277,278,1,0,0,0,278,
+        275,5,42,0,0,275,277,3,56,28,0,276,274,1,0,0,0,277,278,1,0,0,0,278,
         276,1,0,0,0,278,279,1,0,0,0,279,281,1,0,0,0,280,259,1,0,0,0,280,
         266,1,0,0,0,280,273,1,0,0,0,281,284,1,0,0,0,282,280,1,0,0,0,282,
         283,1,0,0,0,283,59,1,0,0,0,284,282,1,0,0,0,285,286,6,30,-1,0,286,
-        287,3,58,29,0,287,304,1,0,0,0,288,291,10,2,0,0,289,290,5,34,0,0,
+        287,3,58,29,0,287,304,1,0,0,0,288,291,10,2,0,0,289,290,5,32,0,0,
         290,292,3,58,29,0,291,289,1,0,0,0,292,293,1,0,0,0,293,291,1,0,0,
-        0,293,294,1,0,0,0,294,303,1,0,0,0,295,298,10,1,0,0,296,297,5,35,
+        0,293,294,1,0,0,0,294,303,1,0,0,0,295,298,10,1,0,0,296,297,5,33,
         0,0,297,299,3,58,29,0,298,296,1,0,0,0,299,300,1,0,0,0,300,298,1,
         0,0,0,300,301,1,0,0,0,301,303,1,0,0,0,302,288,1,0,0,0,302,295,1,
         0,0,0,303,306,1,0,0,0,304,302,1,0,0,0,304,305,1,0,0,0,305,61,1,0,
@@ -130,13 +130,13 @@ def serializedATN():
         1,0,0,0,321,322,10,1,0,0,322,323,7,9,0,0,323,325,3,62,31,0,324,321,
         1,0,0,0,325,328,1,0,0,0,326,324,1,0,0,0,326,327,1,0,0,0,327,65,1,
         0,0,0,328,326,1,0,0,0,329,338,3,64,32,0,330,333,3,64,32,0,331,332,
-        5,15,0,0,332,334,3,64,32,0,333,331,1,0,0,0,334,335,1,0,0,0,335,333,
+        5,13,0,0,332,334,3,64,32,0,333,331,1,0,0,0,334,335,1,0,0,0,335,333,
         1,0,0,0,335,336,1,0,0,0,336,338,1,0,0,0,337,329,1,0,0,0,337,330,
         1,0,0,0,338,67,1,0,0,0,339,348,3,66,33,0,340,343,3,66,33,0,341,342,
-        5,17,0,0,342,344,3,66,33,0,343,341,1,0,0,0,344,345,1,0,0,0,345,343,
+        5,15,0,0,342,344,3,66,33,0,343,341,1,0,0,0,344,345,1,0,0,0,345,343,
         1,0,0,0,345,346,1,0,0,0,346,348,1,0,0,0,347,339,1,0,0,0,347,340,
         1,0,0,0,348,69,1,0,0,0,349,358,3,68,34,0,350,353,3,68,34,0,351,352,
-        5,16,0,0,352,354,3,68,34,0,353,351,1,0,0,0,354,355,1,0,0,0,355,353,
+        5,14,0,0,352,354,3,68,34,0,353,351,1,0,0,0,354,355,1,0,0,0,355,353,
         1,0,0,0,355,356,1,0,0,0,356,358,1,0,0,0,357,349,1,0,0,0,357,350,
         1,0,0,0,358,71,1,0,0,0,359,360,3,70,35,0,360,73,1,0,0,0,42,81,83,
         87,95,105,112,131,142,145,150,153,157,176,183,187,192,198,204,208,
@@ -156,18 +156,18 @@ class AnalogParser ( Parser ):
 
     literalNames = [ "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
                      "<INVALID>", "'evolve'", "'measure'", "'initialize'", 
-                     "'if'", "'else'", "'while'", "'with'", "'for'", "'break'", 
-                     "'continue'", "<INVALID>", "<INVALID>", "<INVALID>", 
-                     "<INVALID>", "'true'", "'false'", "'qreg'", "<INVALID>", 
-                     "':'", "';'", "','", "'('", "')'", "'['", "']'", "'{'", 
-                     "'}'", "'*'", "'/'", "'+'", "'-'", "<INVALID>", "'='", 
-                     "'=='", "'!='", "'<'", "'<='", "'>'", "'>='", "'@'", 
+                     "'if'", "'else'", "'while'", "'break'", "'continue'", 
                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
-                     "<INVALID>", "'min'", "'max'", "'abs'", "'sin'", "'cos'", 
-                     "'tan'", "'exp'", "'log'", "'sinh'", "'cosh'", "'tanh'", 
-                     "'atan'", "'acos'", "'asin'", "'atanh'", "'asinh'", 
-                     "'acosh'", "'heaviside'", "'conj'", "'real'", "'imag'", 
-                     "'atan2'", "'round'", "'dag'", "'commutator'", "'acommutator'", 
+                     "'true'", "'false'", "'qreg'", "<INVALID>", "':'", 
+                     "';'", "','", "'('", "')'", "'['", "']'", "'{'", "'}'", 
+                     "'*'", "'/'", "'+'", "'-'", "<INVALID>", "'='", "'=='", 
+                     "'!='", "'<'", "'<='", "'>'", "'>='", "'@'", "<INVALID>", 
+                     "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
+                     "'min'", "'max'", "'abs'", "'sin'", "'cos'", "'tan'", 
+                     "'exp'", "'log'", "'sinh'", "'cosh'", "'tanh'", "'atan'", 
+                     "'acos'", "'asin'", "'atanh'", "'asinh'", "'acosh'", 
+                     "'heaviside'", "'conj'", "'real'", "'imag'", "'atan2'", 
+                     "'round'", "'dag'", "'commutator'", "'acommutator'", 
                      "'_pos'", "'_neg'", "'_add'", "'_sub'", "'_mul'", "'_div'", 
                      "'_pow'", "'_kron'", "'_eq'", "'_neq'", "'_lt'", "'_leq'", 
                      "'_gt'", "'_geq'", "'_and'", "'_or'", "'_xor'", "'_not'", 
@@ -176,22 +176,22 @@ class AnalogParser ( Parser ):
 
     symbolicNames = [ "<INVALID>", "WHITESPACE", "EOL", "NEWLINE", "COMMENT", 
                       "EVOLVE", "MEASURE", "INITIALIZE", "IF", "ELSE", "WHILE", 
-                      "WITH", "FOR", "BREAK", "CONTINUE", "AND", "OR", "XOR", 
-                      "NOT", "TRUE", "FALSE", "QUANTUMREGISTER", "MODEREGISTER", 
-                      "COLON", "SEMICOLON", "COMMA", "LBRACKET", "RBRACKET", 
-                      "SQUARELBRACKET", "SQUARERBRACKET", "LBRACE", "RBRACE", 
-                      "MULT", "DIV", "PLUS", "MINUS", "POWER", "ASSIGN", 
-                      "EQ", "NEQ", "LT", "LEQ", "GT", "GEQ", "AT", "INT", 
-                      "FLOAT", "MATH_VAR", "REAL_PART", "IMAG_PART", "MIN", 
-                      "MAX", "ABS", "SIN", "COS", "TAN", "EXP", "LOG", "SINH", 
-                      "COSH", "TANH", "ATAN", "ACOS", "ASIN", "ATANH", "ASINH", 
-                      "ACOSH", "HEAVISIDE", "CONJ", "REAL", "IMAG_FN", "ATAN2", 
-                      "ROUND", "DAG", "COMMUTATOR", "ANTICOMMUTATOR", "POSF", 
-                      "NEGF", "ADDF", "SUBF", "MULF", "DIVF", "POWF", "KRONF", 
-                      "EQF", "NEQF", "LTF", "LEQF", "GTF", "GEQF", "ANDF", 
-                      "ORF", "XORF", "NOTF", "RANGE", "PRINT", "LENGTH", 
-                      "FLATTEN", "PAULI_I", "PAULI_X", "PAULI_Y", "PAULI_Z", 
-                      "CREATION", "ANNIHILATION", "IDENTITY_OP", "ID" ]
+                      "BREAK", "CONTINUE", "AND", "OR", "XOR", "NOT", "TRUE", 
+                      "FALSE", "QUANTUMREGISTER", "MODEREGISTER", "COLON", 
+                      "SEMICOLON", "COMMA", "LBRACKET", "RBRACKET", "SQUARELBRACKET", 
+                      "SQUARERBRACKET", "LBRACE", "RBRACE", "MULT", "DIV", 
+                      "PLUS", "MINUS", "POWER", "ASSIGN", "EQ", "NEQ", "LT", 
+                      "LEQ", "GT", "GEQ", "AT", "INT", "FLOAT", "MATH_VAR", 
+                      "REAL_PART", "IMAG_PART", "MIN", "MAX", "ABS", "SIN", 
+                      "COS", "TAN", "EXP", "LOG", "SINH", "COSH", "TANH", 
+                      "ATAN", "ACOS", "ASIN", "ATANH", "ASINH", "ACOSH", 
+                      "HEAVISIDE", "CONJ", "REAL", "IMAG_FN", "ATAN2", "ROUND", 
+                      "DAG", "COMMUTATOR", "ANTICOMMUTATOR", "POSF", "NEGF", 
+                      "ADDF", "SUBF", "MULF", "DIVF", "POWF", "KRONF", "EQF", 
+                      "NEQF", "LTF", "LEQF", "GTF", "GEQF", "ANDF", "ORF", 
+                      "XORF", "NOTF", "RANGE", "PRINT", "LENGTH", "FLATTEN", 
+                      "PAULI_I", "PAULI_X", "PAULI_Y", "PAULI_Z", "CREATION", 
+                      "ANNIHILATION", "IDENTITY_OP", "ID" ]
 
     RULE_program = 0
     RULE_block = 1
@@ -251,101 +251,99 @@ class AnalogParser ( Parser ):
     IF=8
     ELSE=9
     WHILE=10
-    WITH=11
-    FOR=12
-    BREAK=13
-    CONTINUE=14
-    AND=15
-    OR=16
-    XOR=17
-    NOT=18
-    TRUE=19
-    FALSE=20
-    QUANTUMREGISTER=21
-    MODEREGISTER=22
-    COLON=23
-    SEMICOLON=24
-    COMMA=25
-    LBRACKET=26
-    RBRACKET=27
-    SQUARELBRACKET=28
-    SQUARERBRACKET=29
-    LBRACE=30
-    RBRACE=31
-    MULT=32
-    DIV=33
-    PLUS=34
-    MINUS=35
-    POWER=36
-    ASSIGN=37
-    EQ=38
-    NEQ=39
-    LT=40
-    LEQ=41
-    GT=42
-    GEQ=43
-    AT=44
-    INT=45
-    FLOAT=46
-    MATH_VAR=47
-    REAL_PART=48
-    IMAG_PART=49
-    MIN=50
-    MAX=51
-    ABS=52
-    SIN=53
-    COS=54
-    TAN=55
-    EXP=56
-    LOG=57
-    SINH=58
-    COSH=59
-    TANH=60
-    ATAN=61
-    ACOS=62
-    ASIN=63
-    ATANH=64
-    ASINH=65
-    ACOSH=66
-    HEAVISIDE=67
-    CONJ=68
-    REAL=69
-    IMAG_FN=70
-    ATAN2=71
-    ROUND=72
-    DAG=73
-    COMMUTATOR=74
-    ANTICOMMUTATOR=75
-    POSF=76
-    NEGF=77
-    ADDF=78
-    SUBF=79
-    MULF=80
-    DIVF=81
-    POWF=82
-    KRONF=83
-    EQF=84
-    NEQF=85
-    LTF=86
-    LEQF=87
-    GTF=88
-    GEQF=89
-    ANDF=90
-    ORF=91
-    XORF=92
-    NOTF=93
-    RANGE=94
-    PRINT=95
-    LENGTH=96
-    FLATTEN=97
-    PAULI_I=98
-    PAULI_X=99
-    PAULI_Y=100
-    PAULI_Z=101
-    CREATION=102
-    ANNIHILATION=103
-    IDENTITY_OP=104
-    ID=105
+    BREAK=11
+    CONTINUE=12
+    AND=13
+    OR=14
+    XOR=15
+    NOT=16
+    TRUE=17
+    FALSE=18
+    QUANTUMREGISTER=19
+    MODEREGISTER=20
+    COLON=21
+    SEMICOLON=22
+    COMMA=23
+    LBRACKET=24
+    RBRACKET=25
+    SQUARELBRACKET=26
+    SQUARERBRACKET=27
+    LBRACE=28
+    RBRACE=29
+    MULT=30
+    DIV=31
+    PLUS=32
+    MINUS=33
+    POWER=34
+    ASSIGN=35
+    EQ=36
+    NEQ=37
+    LT=38
+    LEQ=39
+    GT=40
+    GEQ=41
+    AT=42
+    INT=43
+    FLOAT=44
+    MATH_VAR=45
+    REAL_PART=46
+    IMAG_PART=47
+    MIN=48
+    MAX=49
+    ABS=50
+    SIN=51
+    COS=52
+    TAN=53
+    EXP=54
+    LOG=55
+    SINH=56
+    COSH=57
+    TANH=58
+    ATAN=59
+    ACOS=60
+    ASIN=61
+    ATANH=62
+    ASINH=63
+    ACOSH=64
+    HEAVISIDE=65
+    CONJ=66
+    REAL=67
+    IMAG_FN=68
+    ATAN2=69
+    ROUND=70
+    DAG=71
+    COMMUTATOR=72
+    ANTICOMMUTATOR=73
+    POSF=74
+    NEGF=75
+    ADDF=76
+    SUBF=77
+    MULF=78
+    DIVF=79
+    POWF=80
+    KRONF=81
+    EQF=82
+    NEQF=83
+    LTF=84
+    LEQF=85
+    GTF=86
+    GEQF=87
+    ANDF=88
+    ORF=89
+    XORF=90
+    NOTF=91
+    RANGE=92
+    PRINT=93
+    LENGTH=94
+    FLATTEN=95
+    PAULI_I=96
+    PAULI_X=97
+    PAULI_Y=98
+    PAULI_Z=99
+    CREATION=100
+    ANNIHILATION=101
+    IDENTITY_OP=102
+    ID=103
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)
@@ -464,7 +462,7 @@ class AnalogParser ( Parser ):
                     self.state = 81
                     self._errHandler.sync(self)
                     token = self._input.LA(1)
-                    if token in [5, 6, 7, 8, 10, 13, 14, 18, 19, 20, 21, 22, 26, 28, 34, 35, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105]:
+                    if token in [5, 6, 7, 8, 10, 11, 12, 16, 17, 18, 19, 20, 24, 26, 32, 33, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103]:
                         self.state = 77
                         self.statement()
                         self.state = 78
@@ -484,7 +482,7 @@ class AnalogParser ( Parser ):
             self.state = 87
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if (((_la) & ~0x3f) == 0 and ((1 << _la) & -35132488784416) != 0) or ((((_la - 64)) & ~0x3f) == 0 and ((1 << (_la - 64)) & 4398012956671) != 0):
+            if (((_la) & ~0x3f) == 0 and ((1 << _la) & -8783122194976) != 0) or ((((_la - 64)) & ~0x3f) == 0 and ((1 << (_la - 64)) & 1099511627775) != 0):
                 self.state = 86
                 self.statement()
 
@@ -948,27 +946,27 @@ class AnalogParser ( Parser ):
             self.state = 131
             self._errHandler.sync(self)
             token = self._input.LA(1)
-            if token in [98, 99, 100, 101, 102, 103, 104]:
+            if token in [96, 97, 98, 99, 100, 101, 102]:
                 self.enterOuterAlt(localctx, 1)
                 self.state = 126
                 self.operator_terminal()
                 pass
-            elif token in [26, 45, 46, 47, 48, 49, 105]:
+            elif token in [24, 43, 44, 45, 46, 47, 103]:
                 self.enterOuterAlt(localctx, 2)
                 self.state = 127
                 self.math_terminal()
                 pass
-            elif token in [19, 20]:
+            elif token in [17, 18]:
                 self.enterOuterAlt(localctx, 3)
                 self.state = 128
                 self.bool_literal()
                 pass
-            elif token in [28]:
+            elif token in [26]:
                 self.enterOuterAlt(localctx, 4)
                 self.state = 129
                 self.analog_list()
                 pass
-            elif token in [5, 6, 7, 21, 22, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 90, 91, 92, 93, 94, 95, 96, 97]:
+            elif token in [5, 6, 7, 19, 20, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95]:
                 self.enterOuterAlt(localctx, 5)
                 self.state = 130
                 self.func()
@@ -1148,7 +1146,7 @@ class AnalogParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 139
             _la = self._input.LA(1)
-            if not(((((_la - 98)) & ~0x3f) == 0 and ((1 << (_la - 98)) & 15) != 0)):
+            if not(((((_la - 96)) & ~0x3f) == 0 and ((1 << (_la - 96)) & 15) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -1162,7 +1160,7 @@ class AnalogParser ( Parser ):
                 self.state = 142
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if (((_la) & ~0x3f) == 0 and ((1 << _la) & -35132488810272) != 0) or ((((_la - 64)) & ~0x3f) == 0 and ((1 << (_la - 64)) & 4398012956671) != 0):
+                if (((_la) & ~0x3f) == 0 and ((1 << _la) & -8783122202400) != 0) or ((((_la - 64)) & ~0x3f) == 0 and ((1 << (_la - 64)) & 1099511627775) != 0):
                     self.state = 141
                     self.args()
 
@@ -1235,7 +1233,7 @@ class AnalogParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 147
             _la = self._input.LA(1)
-            if not(((((_la - 102)) & ~0x3f) == 0 and ((1 << (_la - 102)) & 7) != 0)):
+            if not(((((_la - 100)) & ~0x3f) == 0 and ((1 << (_la - 100)) & 7) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -1249,7 +1247,7 @@ class AnalogParser ( Parser ):
                 self.state = 150
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if (((_la) & ~0x3f) == 0 and ((1 << _la) & -35132488810272) != 0) or ((((_la - 64)) & ~0x3f) == 0 and ((1 << (_la - 64)) & 4398012956671) != 0):
+                if (((_la) & ~0x3f) == 0 and ((1 << _la) & -8783122202400) != 0) or ((((_la - 64)) & ~0x3f) == 0 and ((1 << (_la - 64)) & 1099511627775) != 0):
                     self.state = 149
                     self.args()
 
@@ -1310,12 +1308,12 @@ class AnalogParser ( Parser ):
             self.state = 157
             self._errHandler.sync(self)
             token = self._input.LA(1)
-            if token in [98, 99, 100, 101]:
+            if token in [96, 97, 98, 99]:
                 self.enterOuterAlt(localctx, 1)
                 self.state = 155
                 self.pauli_op()
                 pass
-            elif token in [102, 103, 104]:
+            elif token in [100, 101, 102]:
                 self.enterOuterAlt(localctx, 2)
                 self.state = 156
                 self.ladder_op()
@@ -1374,7 +1372,7 @@ class AnalogParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 159
             _la = self._input.LA(1)
-            if not(_la==19 or _la==20):
+            if not(_la==17 or _la==18):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -1434,6 +1432,9 @@ class AnalogParser ( Parser ):
         def GTF(self):
             return self.getToken(AnalogParser.GTF, 0)
 
+        def GEQF(self):
+            return self.getToken(AnalogParser.GEQF, 0)
+
         def ANDF(self):
             return self.getToken(AnalogParser.ANDF, 0)
 
@@ -1475,7 +1476,7 @@ class AnalogParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 161
             _la = self._input.LA(1)
-            if not(((((_la - 76)) & ~0x3f) == 0 and ((1 << (_la - 76)) & 253951) != 0)):
+            if not(((((_la - 74)) & ~0x3f) == 0 and ((1 << (_la - 74)) & 262143) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -1594,7 +1595,7 @@ class AnalogParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 163
             _la = self._input.LA(1)
-            if not(((((_la - 50)) & ~0x3f) == 0 and ((1 << (_la - 50)) & 8388607) != 0)):
+            if not(((((_la - 48)) & ~0x3f) == 0 and ((1 << (_la - 48)) & 8388607) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -1668,7 +1669,7 @@ class AnalogParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 165
             _la = self._input.LA(1)
-            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 6291680) != 0) or ((((_la - 73)) & ~0x3f) == 0 and ((1 << (_la - 73)) & 7) != 0)):
+            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 1573088) != 0) or ((((_la - 71)) & ~0x3f) == 0 and ((1 << (_la - 71)) & 7) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -1727,7 +1728,7 @@ class AnalogParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 167
             _la = self._input.LA(1)
-            if not(((((_la - 94)) & ~0x3f) == 0 and ((1 << (_la - 94)) & 13) != 0)):
+            if not(((((_la - 92)) & ~0x3f) == 0 and ((1 << (_la - 92)) & 13) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -1843,27 +1844,27 @@ class AnalogParser ( Parser ):
             self.state = 176
             self._errHandler.sync(self)
             token = self._input.LA(1)
-            if token in [50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72]:
+            if token in [48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70]:
                 self.enterOuterAlt(localctx, 1)
                 self.state = 171
                 self.math_func()
                 pass
-            elif token in [5, 6, 7, 21, 22, 73, 74, 75]:
+            elif token in [5, 6, 7, 19, 20, 71, 72, 73]:
                 self.enterOuterAlt(localctx, 2)
                 self.state = 172
                 self.quantum_func()
                 pass
-            elif token in [94, 96, 97]:
+            elif token in [92, 94, 95]:
                 self.enterOuterAlt(localctx, 3)
                 self.state = 173
                 self.list_func()
                 pass
-            elif token in [95]:
+            elif token in [93]:
                 self.enterOuterAlt(localctx, 4)
                 self.state = 174
                 self.misc_func()
                 pass
-            elif token in [76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 90, 91, 92, 93]:
+            elif token in [74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91]:
                 self.enterOuterAlt(localctx, 5)
                 self.state = 175
                 self.arith_func()
@@ -1945,7 +1946,7 @@ class AnalogParser ( Parser ):
             self.state = 187
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==25:
+            if _la==23:
                 self.state = 186
                 self.match(AnalogParser.COMMA)
 
@@ -2014,7 +2015,7 @@ class AnalogParser ( Parser ):
             self.state = 192
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if (((_la) & ~0x3f) == 0 and ((1 << _la) & -35132488810272) != 0) or ((((_la - 64)) & ~0x3f) == 0 and ((1 << (_la - 64)) & 4398012956671) != 0):
+            if (((_la) & ~0x3f) == 0 and ((1 << _la) & -8783122202400) != 0) or ((((_la - 64)) & ~0x3f) == 0 and ((1 << (_la - 64)) & 1099511627775) != 0):
                 self.state = 191
                 self.args()
 
@@ -2088,7 +2089,7 @@ class AnalogParser ( Parser ):
             self.state = 198
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if (((_la) & ~0x3f) == 0 and ((1 << _la) & -35132488810272) != 0) or ((((_la - 64)) & ~0x3f) == 0 and ((1 << (_la - 64)) & 4398012956671) != 0):
+            if (((_la) & ~0x3f) == 0 and ((1 << _la) & -8783122202400) != 0) or ((((_la - 64)) & ~0x3f) == 0 and ((1 << (_la - 64)) & 1099511627775) != 0):
                 self.state = 197
                 self.expr()
 
@@ -2109,7 +2110,7 @@ class AnalogParser ( Parser ):
             self.state = 208
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==25:
+            if _la==23:
                 self.state = 207
                 self.match(AnalogParser.COMMA)
 
@@ -2267,7 +2268,7 @@ class AnalogParser ( Parser ):
                 self.state = 227
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if _la==48:
+                if _la==46:
                     self.state = 226
                     self.match(AnalogParser.REAL_PART)
 
@@ -2342,32 +2343,32 @@ class AnalogParser ( Parser ):
             self.state = 238
             self._errHandler.sync(self)
             token = self._input.LA(1)
-            if token in [45]:
+            if token in [43]:
                 self.enterOuterAlt(localctx, 1)
                 self.state = 232
                 self.match(AnalogParser.INT)
                 pass
-            elif token in [46]:
+            elif token in [44]:
                 self.enterOuterAlt(localctx, 2)
                 self.state = 233
                 self.match(AnalogParser.FLOAT)
                 pass
-            elif token in [47]:
+            elif token in [45]:
                 self.enterOuterAlt(localctx, 3)
                 self.state = 234
                 self.match(AnalogParser.MATH_VAR)
                 pass
-            elif token in [48, 49]:
+            elif token in [46, 47]:
                 self.enterOuterAlt(localctx, 4)
                 self.state = 235
                 self.complex_()
                 pass
-            elif token in [105]:
+            elif token in [103]:
                 self.enterOuterAlt(localctx, 5)
                 self.state = 236
                 self.access()
                 pass
-            elif token in [26]:
+            elif token in [24]:
                 self.enterOuterAlt(localctx, 6)
                 self.state = 237
                 self.pexpr()
@@ -2567,16 +2568,16 @@ class AnalogParser ( Parser ):
             self.state = 254
             self._errHandler.sync(self)
             token = self._input.LA(1)
-            if token in [5, 6, 7, 19, 20, 21, 22, 26, 28, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105]:
+            if token in [5, 6, 7, 17, 18, 19, 20, 24, 26, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103]:
                 self.enterOuterAlt(localctx, 1)
                 self.state = 251
                 self.eexpr()
                 pass
-            elif token in [18, 34, 35]:
+            elif token in [16, 32, 33]:
                 self.enterOuterAlt(localctx, 2)
                 self.state = 252
                 _la = self._input.LA(1)
-                if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 51539869696) != 0)):
+                if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 12884967424) != 0)):
                     self._errHandler.recoverInline(self)
                 else:
                     self._errHandler.reportMatch(self)
@@ -2974,7 +2975,7 @@ class AnalogParser ( Parser ):
                         raise FailedPredicateException(self, "self.precpred(self._ctx, 1)")
                     self.state = 311
                     _la = self._input.LA(1)
-                    if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 16492674416640) != 0)):
+                    if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 4123168604160) != 0)):
                         self._errHandler.recoverInline(self)
                     else:
                         self._errHandler.reportMatch(self)
@@ -3063,7 +3064,7 @@ class AnalogParser ( Parser ):
                         raise FailedPredicateException(self, "self.precpred(self._ctx, 1)")
                     self.state = 322
                     _la = self._input.LA(1)
-                    if not(_la==38 or _la==39):
+                    if not(_la==36 or _la==37):
                         self._errHandler.recoverInline(self)
                     else:
                         self._errHandler.reportMatch(self)
@@ -3153,7 +3154,7 @@ class AnalogParser ( Parser ):
                     self.state = 335 
                     self._errHandler.sync(self)
                     _la = self._input.LA(1)
-                    if not (_la==15):
+                    if not (_la==13):
                         break
 
                 pass
@@ -3238,7 +3239,7 @@ class AnalogParser ( Parser ):
                     self.state = 345 
                     self._errHandler.sync(self)
                     _la = self._input.LA(1)
-                    if not (_la==17):
+                    if not (_la==15):
                         break
 
                 pass
@@ -3323,7 +3324,7 @@ class AnalogParser ( Parser ):
                     self.state = 355 
                     self._errHandler.sync(self)
                     _la = self._input.LA(1)
-                    if not (_la==16):
+                    if not (_la==14):
                         break
 
                 pass

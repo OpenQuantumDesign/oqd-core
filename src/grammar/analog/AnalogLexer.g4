@@ -16,8 +16,6 @@ INITIALIZE: 'initialize';
 IF: 'if';
 ELSE: 'else';
 WHILE: 'while';
-WITH: 'with';
-FOR: 'for';
 BREAK: 'break';
 CONTINUE: 'continue';
 
